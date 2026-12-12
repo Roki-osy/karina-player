@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100b1d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Karina">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Karina — музыка</title>
+<style>
+:root{color-scheme:dark;--bg:#100b1d;--panel:#1b1230;--panel2:#24183b;--purple:#a56bff;--pink:#e58cff;--muted:#b7a9ca;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#43236c 0%,var(--bg) 48%);color:var(--white);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding-bottom:115px}
+header{padding:22px 18px 12px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#100b1de8;backdrop-filter:blur(16px);z-index:5}
+.logo{font-size:27px;font-weight:850;letter-spacing:-1.3px}.logo span{color:var(--purple)}.sub{color:var(--muted);font-size:12px;margin-top:2px}
+main{max-width:760px;margin:auto;padding:8px 16px 24px}.hero{padding:22px 18px;border-radius:24px;background:linear-gradient(135deg,#4b2381,#24133e 65%,#171027);margin:8px 0 22px;box-shadow:0 12px 40px #0005}
+.hero h1{font-size:25px;margin:0 0 7px}.hero p{color:#e1d4f3;margin:0;line-height:1.4}.tag{display:inline-block;margin-top:14px;background:#ffffff1c;border:1px solid #ffffff25;padding:7px 11px;border-radius:30px;font-size:12px}
+.search{display:flex;gap:8px;margin:18px 0}.search input{min-width:0;flex:1;background:var(--panel);border:1px solid #493663;border-radius:14px;padding:14px;color:white;font-size:15px;outline:none}.search button,.pill,.tab{border:0;color:white;background:var(--panel2);border-radius:13px;padding:12px 15px;font-weight:650}
+.search button{background:var(--purple);color:#160c26}
+h2{font-size:19px;margin:22px 0 12px}.chips{display:flex;gap:8px;overflow:auto;padding-bottom:6px}.chip{white-space:nowrap;border:1px solid #493663;color:#e8dcf7;background:#1b1230;border-radius:30px;padding:9px 13px}.chip.active{background:var(--purple);color:#160c26;border-color:var(--purple)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.track{background:linear-gradient(150deg,#25183b,#171024);border:1px solid #38264f;border-radius:17px;padding:10px;min-width:0}.cover{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:#34234b}.trackname{font-weight:700;margin:9px 0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.artist{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.trackactions{display:flex;gap:8px;margin-top:10px}.play{flex:1;background:linear-gradient(100deg,var(--purple),var(--pink));border:0;color:#180d26;border-radius:11px;padding:10px;font-weight:800}.heart{width:42px;border:1px solid #493663;background:#24183b;color:white;border-radius:11px;font-size:18px}
+.empty{padding:24px 12px;text-align:center;color:var(--muted);background:#1b1230;border-radius:16px;line-height:1.5}
+.notice{font-size:12px;color:var(--muted);line-height:1.45;margin:15px 2px}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:8;display:flex;justify-content:space-around;background:#160f24ee;backdrop-filter:blur(18px);border-top:1px solid #39264d;padding:10px 5px calc(10px + env(safe-area-inset-bottom))}
+nav button{background:none;border:0;color:var(--muted);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px 12px}nav button b{font-size:20px}nav button.active{color:#d7b7ff}
+.player{position:fixed;bottom:65px;left:10px;right:10px;z-index:7;background:#2b1b43f2;border:1px solid #634887;border-radius:17px;padding:10px 12px;display:none;align-items:center;gap:10px;backdrop-filter:blur(18px);box-shadow:0 8px 30px #0008}.player.show{display:flex}.player img{width:43px;height:43px;border-radius:9px;object-fit:cover}.pinfo{min-width:0;flex:1}.pinfo strong,.pinfo small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pinfo small{color:var(--muted);margin-top:3px}.player button{border:0;background:none;color:white;font-size:22px;padding:5px}.progress{position:absolute;bottom:0;left:12px;right:12px;height:2px;background:#ffffff30}.progress i{display:block;height:2px;width:0;background:#d6a7ff}
+footer{text-align:center;color:#8f80a3;font-size:11px;padding:20px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{padding:28px}}
+</style>
+</head>
+<body>
+<header><div><div class="logo">Karina<span>♪</span></div><div class="sub">Твоя музыка. Твоё настроение.</div></div><div aria-label="Музыка онлайн">♫</div></header>
+<main>
+<section class="hero"><h1>Открой свою волну</h1><p>Ищи музыку, открывай новых исполнителей и собирай любимые треки.</p><span class="tag">✦ Бесплатные превью онлайн</span></section>
+<div class="search"><input id="query" placeholder="Песня или исполнитель..." enterkeyhint="search"><button id="searchBtn">Найти</button></div>
+<section id="home">
+<h2>Под настроение</h2><div class="chips" id="genres">
+<button class="chip active" data-term="pop hits">Поп</button><button class="chip" data-term="hip hop hits">Хип-хоп</button><button class="chip" data-term="rock classics">Рок</button><button class="chip" data-term="dance hits">Танцевальная</button><button class="chip" data-term="indie pop">Инди</button><button class="chip" data-term="r&b hits">R&amp;B</button>
+</div>
+<h2 id="listTitle">Рекомендуем послушать</h2><div class="grid" id="tracks"><div class="empty">Загружаем подборку…</div></div>
+<p class="notice">Важно: это бесплатные музыкальные превью из каталога iTunes, а не полный стриминг. Доступность треков зависит от региона и правообладателей. Для полных песен понадобится сервис с лицензированным стримингом.</p>
+</section>
+<section id="favorites" hidden><h2>Избранное</h2><div class="grid" id="favTracks"></div></section>
+<section id="about" hidden><h2>О Karina</h2><div class="empty">Karina — твой личный музыкальный плеер. Поиск и обложки загружаются из открытого каталога iTunes. Любимые треки сохраняются на этом устройстве.</div><p class="notice">Плеер не скачивает музыкальные файлы. Для работы поиска и воспроизведения нужен интернет.</p></section>
+</main>
+<div class="player" id="player"><img id="pcover" alt=""><div class="pinfo"><strong id="ptitle">Выбери песню</strong><small id="partist">Karina</small></div><button id="toggle" aria-label="Пауза или воспроизведение">▶</button><div class="progress"><i id="bar"></i></div></div>
+<nav><button class="active" data-page="home"><b>⌂</b>Главная</button><button data-page="favorites"><b>♡</b>Избранное</button><button data-page="about"><b>☰</b>О плеере</button></nav>
+<audio id="audio" preload="none"></audio>
+<footer>Karina • Сделано для тебя</footer>
+<script>
+const API='https://itunes.apple.com/search';
+const audio=document.getElementById('audio');let current=null;let tracks=[];let favorites=JSON.parse(localStorage.getItem('karina-favorites')||'[]');
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function load(term,title='Рекомендуем послушать'){
+ document.getElementById('listTitle').textContent=title;
+ const box=document.getElementById('tracks');box.innerHTML='<div class="empty">Ищем музыку…</div>';
+ try{
+  const url=API+'?term='+encodeURIComponent(term)+'&media=music&entity=song&limit=24&country=US';
+  const res=await fetch(url);if(!res.ok)throw Error('network');const data=await res.json();
+  tracks=(data.results||[]).filter(x=>x.previewUrl);
+  render(tracks,box);
+ }catch(e){box.innerHTML='<div class="empty">Не удалось загрузить музыку. Проверь интернет и попробуй ещё раз.</div>'}
+}
+function render(items,box){
+ if(!items.length){box.innerHTML='<div class="empty">Ничего не найдено. Попробуй другой запрос.</div>';return}
+ box.innerHTML=items.map((t,i)=>`<article class="track"><img class="cover" src="${esc(t.artworkUrl100?.replace('100x100','400x400'))}" alt="Обложка"><div class="trackname">${esc(t.trackName)}</div><div class="artist">${esc(t.artistName)}</div><div class="trackactions"><button class="play" data-play="${i}">▶ Слушать</button><button class="heart" data-fav="${i}" aria-label="В избранное">${favorites.some(f=>f.trackId===t.trackId)?'♥':'♡'}</button></div></article>`).join('');
+ box.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>play(items[+b.dataset.play]));
+ box.querySelectorAll('[data-fav]').forEach(b=>b.onclick=()=>toggleFav(items[+b.dataset.fav]));
+}
+function play(t){
+ if(!t.previewUrl)return;current=t;audio.src=t.previewUrl;audio.play().catch(()=>{});
+ document.getElementById('pcover').src=t.artworkUrl100||'';document.getElementById('ptitle').textContent=t.trackName;document.getElementById('partist').textContent=t.artistName;document.getElementById('player').classList.add('show');document.getElementById('toggle').textContent='Ⅱ';
+}
+function toggleFav(t){
+ const i=favorites.findIndex(f=>f.trackId===t.trackId);if(i>=0)favorites.splice(i,1);else favorites.push(t);
+ localStorage.setItem('karina-favorites',JSON.stringify(favorites));render(tracks,document.getElementById('tracks'));if(!document.getElementById('favorites').hidden)render(favorites,document.getElementById('favTracks'));
+}
+document.getElementById('searchBtn').onclick=()=>{const q=document.getElementById('query').value.trim();if(q)load(q,'Результаты поиска')};
+document.getElementById('query').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('searchBtn').click()});
+document.getElementById('genres').querySelectorAll('button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));b.classList.add('active');load(b.dataset.term,'Подборка: '+b.textContent)});
+document.getElementById('toggle').onclick=()=>{if(audio.paused){audio.play();document.getElementById('toggle').textContent='Ⅱ'}else{audio.pause();document.getElementById('toggle').textContent='▶'}};
+audio.ontimeupdate=()=>{document.getElementById('bar').style.width=(audio.duration?audio.currentTime/audio.duration*100:0)+'%'};
+audio.onended=()=>document.getElementById('toggle').textContent='▶';
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');['home','favorites','about'].forEach(id=>document.getElementById(id).hidden=id!==b.dataset.page);if(b.dataset.page==='favorites')render(favorites,document.getElementById('favTracks'))});
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+load('pop hits');
+</script>
+</body></html>
